@@ -7,6 +7,7 @@ import React from 'react';
 import { Clock } from 'lucide-react';
 import type { ShiftSuggestion } from '../utils/shiftSuggestion';
 import { useI18n } from '../i18n/I18nContext';
+import { CrowdLevelInfo } from './CrowdLevelInfo';
 
 interface SmartShiftCardProps {
   travelTime: string;
@@ -34,11 +35,14 @@ export const SmartShiftCard: React.FC<SmartShiftCardProps> = ({ travelTime, sugg
           <span className="block text-slate-300">
             {t('planner.smartShift.leaveInstead', { departure: departureTime, current: travelTime })}
           </span>
-          <span className="block text-slate-300">
-            {t('planner.smartShift.estimatedCrowd')}{' '}
-            <strong className="text-white">
-              {from} <span aria-hidden="true">→</span><span className="sr-only">{t('planner.smartShift.toSrOnly')}</span> {to}
-            </strong>
+          <span className="flex items-center gap-1.5 text-slate-300">
+            <span>
+              {t('planner.smartShift.estimatedCrowd')}{' '}
+              <strong className="text-white">
+                {from} <span aria-hidden="true">→</span><span className="sr-only">{t('planner.smartShift.toSrOnly')}</span> {to}
+              </strong>
+            </span>
+            <CrowdLevelInfo />
           </span>
         </div>
       </div>
